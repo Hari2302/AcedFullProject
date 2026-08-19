@@ -1,0 +1,726 @@
+{
+  "info": {
+    "_postman_id": "aced-api-collection",
+    "name": "ACED API Collection",
+    "description": "Complete API endpoints for ACED backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Admin/User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"your_password\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login endpoint for admin/superadmin/teacher users"
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/forgot-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "forgot-password"]
+            }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"reset_token\",\n  \"newPassword\": \"new_password\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/reset-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "reset-password"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student Portal",
+      "item": [
+        {
+          "name": "Student Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"STU001\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/student-portal/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "student-portal", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/student-portal/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "student-portal", "dashboard"]
+            }
+          }
+        },
+        {
+          "name": "Get Exam PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/student-portal/exams/:id/pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "student-portal", "exams", ":id", "pdf"]
+            },
+            "description": "Download exam PDF by exam ID"
+          }
+        },
+        {
+          "name": "Get Exam Questions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/student-portal/exams/:id/questions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "student-portal", "exams", ":id", "questions"]
+            }
+          }
+        },
+        {
+          "name": "Submit Exam Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examId\": \"EXAM001\",\n  \"answers\": [\n    {\n      \"questionId\": \"Q1\",\n      \"answer\": \"A\"\n    }\n  ],\n  \"submittedAt\": \"2026-05-27T10:30:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/student-portal/exams/:id/attempts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "student-portal", "exams", ":id", "attempts"]
+            }
+          }
+        },
+        {
+          "name": "Get Submitted Exam PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/student-portal/exams/:id/submitted-pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "student-portal", "exams", ":id", "submitted-pdf"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teacher Portal",
+      "item": [
+        {
+          "name": "Teacher Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"teacher\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "dashboard"]
+            }
+          }
+        },
+        {
+          "name": "Create Assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Math Assignment 1\",\n  \"description\": \"Complete all problems\",\n  \"dueDate\": \"2026-06-01\",\n  \"classId\": \"CLASS001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/assignments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "assignments"]
+            }
+          }
+        },
+        {
+          "name": "Update Assignment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Math Assignment 1 Updated\",\n  \"description\": \"Updated description\",\n  \"dueDate\": \"2026-06-05\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/assignments/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "assignments", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Delete Assignment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/assignments/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "assignments", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Create Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mid-Term Exam\",\n  \"description\": \"Physics Mid-Term\",\n  \"duration\": 120,\n  \"totalMarks\": 100,\n  \"classId\": \"CLASS001\",\n  \"scheduledDate\": \"2026-06-15T14:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/tests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "tests"]
+            }
+          }
+        },
+        {
+          "name": "Update Test",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mid-Term Exam Updated\",\n  \"duration\": 150\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/tests/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "tests", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Delete Test",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/tests/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "tests", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Get Test PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/tests/:id/pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "tests", ":id", "pdf"]
+            }
+          }
+        },
+        {
+          "name": "Get Test Attempts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/tests/:id/attempts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "tests", ":id", "attempts"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Submitted Attempt PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/tests/:id/attempts/:attemptId/pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "tests", ":id", "attempts", ":attemptId", "pdf"]
+            }
+          }
+        },
+        {
+          "name": "Grade Test Attempt",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacherToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"marks\": 85,\n  \"feedback\": \"Good work, improve on algebra\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teacher-portal/tests/:id/attempts/:attemptId/grade",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teacher-portal", "tests", ":id", "attempts", ":attemptId", "grade"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMS Module",
+      "item": [
+        {
+          "name": "Request OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"+91-9999999999\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sms/otp/request",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sms", "otp", "request"]
+            }
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"+91-9999999999\",\n  \"otp\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sms/otp/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sms", "otp", "verify"]
+            }
+          }
+        },
+        {
+          "name": "Send Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"+91-9999999999\",\n  \"message\": \"Your exam is scheduled for tomorrow\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sms/notify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sms", "notify"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Timetable",
+      "item": [
+        {
+          "name": "List Timetables",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/timetables",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timetables"]
+            }
+          }
+        },
+        {
+          "name": "Get Timetable by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/timetables/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timetables", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Create Timetable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": \"CLASS001\",\n  \"startDate\": \"2026-06-01\",\n  \"endDate\": \"2026-06-30\",\n  \"schedule\": []\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/timetables",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timetables"]
+            }
+          }
+        },
+        {
+          "name": "Update Timetable",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2026-06-02\",\n  \"endDate\": \"2026-07-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/timetables/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timetables", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Delete Timetable",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/timetables/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timetables", ":id"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Email Delivery Settings",
+      "item": [
+        {
+          "name": "List Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/email-delivery-settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "email-delivery-settings"]
+            }
+          }
+        },
+        {
+          "name": "Get Setting by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/email-delivery-settings/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "email-delivery-settings", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Create Setting",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider\": \"gmail\",\n  \"fromEmail\": \"noreply@aced.com\",\n  \"smtpServer\": \"smtp.gmail.com\",\n  \"smtpPort\": 587,\n  \"username\": \"email@gmail.com\",\n  \"password\": \"app_password\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/email-delivery-settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "email-delivery-settings"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activity Logs",
+      "item": [
+        {
+          "name": "Get Recent Activity",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/activity-logs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "activity-logs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chatbot",
+      "item": [
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"How do I submit an exam?\",\n  \"userId\": \"USER123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/chatbot/message",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chatbot", "message"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "studentToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "teacherToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
