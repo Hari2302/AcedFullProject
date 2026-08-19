@@ -1,0 +1,11 @@
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
+IF COL_LENGTH('dbo.TimeTable', 'TemplatePayload') IS NULL
+BEGIN
+  ALTER TABLE dbo.TimeTable
+    ADD TemplatePayload NVARCHAR(MAX) NULL;
+END
+GO
+
